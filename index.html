@@ -124,7 +124,7 @@ body{font-family:Taj,sans-serif;color:var(--ink);display:flex;gap:24px;justify-c
   </div>
 
   <div class="bd">
-    <div class="to">إلى الباحثين المحترمين</div>
+    <div class="to" id="o_salutation">إلى الباحثين</div>
     <div class="authors" id="o_authors"></div>
 
     <p class="lead">تحية طيبة…<br>يسرّ اللجنة التحضيرية أن تُعلمكم بأن بحثكم الموسوم:</p>
@@ -186,8 +186,10 @@ function bind(){
   set('no',paperId||'—');
   set('title',v('title')||ph.title);
   ['s1','s2','s3'].forEach(k=>set(k,v(k)));
+  const authors=(v('authors')||ph.authors).split('\n').map(name=>name.trim()).filter(Boolean);
+  set('salutation',authors.length===1?'إلى الباحث المحترم':'إلى الباحثين');
   const box=document.getElementById('o_authors'); box.innerHTML='';
-  (v('authors')||ph.authors).split('\n').map(s=>s.trim()).filter(Boolean).forEach(n=>{const d=document.createElement('div');d.className='author';d.textContent=n;box.appendChild(d)});
+  authors.forEach(n=>{const d=document.createElement('div');d.className='author';d.textContent=n;box.appendChild(d)});
 }
 document.querySelectorAll('.panel input,.panel textarea').forEach(e=>e.addEventListener('input',bind));
 const participationButtons=document.querySelectorAll('.participation-options button');
