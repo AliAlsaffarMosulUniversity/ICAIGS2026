@@ -23,8 +23,9 @@ body{font-family:Taj,sans-serif;color:var(--ink);display:flex;gap:24px;justify-c
 .hd{position:relative;background:linear-gradient(120deg,var(--navy) 0%,var(--navy2) 60%,var(--blue) 100%);color:#fff;padding:9mm 14mm 10mm;display:grid;grid-template-columns:26mm 1fr 26mm;align-items:center;gap:6mm}
 .hd svg.pat{position:absolute;inset:0;width:100%;height:100%;opacity:.13;pointer-events:none}
 .hd::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.6mm;background:linear-gradient(90deg,transparent,var(--gold) 20%,var(--gold2) 50%,var(--gold) 80%,transparent)}
-.logo{width:26mm;height:26mm;border-radius:50%;background:#fff;padding:1.4mm;box-shadow:0 0 0 .6mm rgba(231,207,143,.85),0 4px 14px rgba(0,0,0,.25);position:relative;z-index:1}
-.logo img{width:100%;height:100%;object-fit:contain;border-radius:50%}
+.logo{width:26mm;height:26mm;border-radius:50%;background:#fff;padding:0;overflow:hidden;box-shadow:0 0 0 .6mm rgba(231,207,143,.85),0 4px 14px rgba(0,0,0,.25);position:relative;z-index:1}
+.logo img{width:100%;height:100%;object-fit:contain;transform:scale(1.04)}
+.logo img[alt="شعار الجامعة"]{transform:scale(1.09)}
 .hd .ttl{text-align:center;position:relative;z-index:1;line-height:1.55}
 .hd .min{font-size:10.5pt;font-weight:500;opacity:.85}
 .hd .uni{font-family:Mes;font-weight:700;font-size:19pt;letter-spacing:.2px;line-height:1.35}
