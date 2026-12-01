@@ -34,7 +34,6 @@ body{font-family:Taj,sans-serif;color:var(--ink);display:flex;gap:24px;justify-c
 .meta{display:flex;justify-content:space-between;align-items:center;padding:6mm 14mm 0}
 .refs{display:flex;gap:3mm}
 .chip{border:1px solid var(--line);background:var(--tint);border-radius:2.5mm;padding:1.6mm 3.6mm;font-size:9.5pt;color:var(--mute)}
-.chip .blank{display:inline-block;width:30mm;height:4.6mm;border-bottom:1px dotted #9aa8bf;vertical-align:-1mm}
 .chip b{color:var(--navy);font-weight:800;margin-inline-start:1.5mm}
 .badge{direction:ltr;display:flex;align-items:center;gap:2mm;font-weight:800;font-size:10pt;color:var(--navy);letter-spacing:.6px}
 .badge i{display:inline-block;width:2.4mm;height:2.4mm;border-radius:50%;background:var(--gold)}
@@ -66,8 +65,8 @@ body{font-family:Taj,sans-serif;color:var(--ink);display:flex;gap:24px;justify-c
 .fact span{display:block;font-size:9.6pt;font-weight:800;color:var(--navy);line-height:1.35}
 .fact span.l{direction:ltr;text-align:right;font-size:8.6pt}
 .close{font-size:11.5pt;line-height:1.9;margin-top:4mm}
-.sign{display:flex;justify-content:space-between;align-items:flex-end;margin-top:auto;padding-bottom:4mm}
-.stamp{width:28mm;height:28mm;border:1.2px dashed #c3cde0;border-radius:50%;display:grid;place-items:center;color:#a7b3c8;font-size:8pt;text-align:center}
+.sign{display:flex;justify-content:space-between;align-items:flex-start;margin-top:auto;padding-bottom:4mm}
+
 .sg{text-align:center;min-width:72mm}
 .sg .space{height:10mm}
 .sg .n{font-weight:800;font-size:11.5pt;color:var(--navy);border-top:1px solid var(--line);padding-top:2mm}
@@ -106,8 +105,8 @@ body{font-family:Taj,sans-serif;color:var(--ink);display:flex;gap:24px;justify-c
 
   <div class="meta">
     <div class="refs">
-      <div class="chip">العدد:<b class="blank"></b></div>
-      <div class="chip">التاريخ:<b class="blank"></b></div>
+      <div class="chip">العدد:<b id="o_no" dir="ltr">—</b></div>
+      <div class="chip">التاريخ:<b dir="ltr">1 - 12 - 2026</b></div>
     </div>
     <div class="badge"><i></i>ICAIGS 2026</div>
   </div>
@@ -142,7 +141,10 @@ body{font-family:Taj,sans-serif;color:var(--ink);display:flex;gap:24px;justify-c
     <p class="close">نشكركم على إسهامكم العلمي القيّم، ونتطلّع إلى مشاركتكم في أعمال المؤتمر.<br><b style="color:var(--navy)">مع خالص التقدير والاحترام</b></p>
 
     <div class="sign">
-      <div class="stamp">موضع<br>الختم</div>
+      <div class="sg"><div class="space"></div>
+        <div class="n">الأستاذ أياد سعيد أبراهيم</div>
+        <div class="r">مدير البنك المركزي العراقي / فرع الموصل</div>
+      </div>
       <div class="sg"><div class="space"></div>
         <div class="n" id="o_s1"></div>
         <div class="r" id="o_s2"></div>
@@ -168,11 +170,13 @@ body{font-family:Taj,sans-serif;color:var(--ink);display:flex;gap:24px;justify-c
 </aside>
 
 <script>
-const ph={no:'…/…/…',date:'…/…/٢٠٢٦',pid:'Paper ID: —',authors:'اسم الباحث الأول\nاسم الباحث الثاني',title:'يُكتب عنوان البحث هنا كما ورد في نظام التقديم'};
+const ph={pid:'Paper ID: —',authors:'اسم الباحث الأول\nاسم الباحث الثاني',title:'يُكتب عنوان البحث هنا كما ورد في نظام التقديم'};
 function bind(){
   const v=id=>document.getElementById('i_'+id).value.trim();
   const set=(id,t)=>document.getElementById('o_'+id).textContent=t;
-  const p=v('pid'); set('pid',p?('Paper ID: '+p.replace(/^paper id:\s*/i,'')):ph.pid);
+  const paperId=v('pid').replace(/^paper id:\s*/i,'');
+  set('pid',paperId?'Paper ID: '+paperId:ph.pid);
+  set('no',paperId||'—');
   set('title',v('title')||ph.title);
   ['s1','s2','s3'].forEach(k=>set(k,v(k)));
   const box=document.getElementById('o_authors'); box.innerHTML='';
